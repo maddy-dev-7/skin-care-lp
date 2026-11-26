@@ -33,57 +33,61 @@ export default function Countdown() {
   const timeLeft = getTimeLeft(now ?? EVENT_DATE);
 
   return (
-    <section className="px-4 py-16 text-neutral-900 sm:px-6 md:py-24">
-      <div className="mx-auto flex w-full max-w-[1100px] flex-col items-center gap-12 rounded-3xl bg-cream px-6 py-12 sm:px-10 md:gap-14 md:p-16">
-        <h2 className="font-beautique text-center text-4xl leading-tight sm:text-5xl">
-          Pulse Diagnosis Masterclass
-        </h2>
+    <section className="py-16 text-neutral-900 md:py-24">
+      <div className="mx-auto w-full max-w-[1920px] px-6 sm:px-10 lg:px-16 xl:px-28">
+        <div className="flex w-full flex-col items-center gap-12 rounded-3xl bg-cream px-6 py-12 sm:px-10 md:p-16 2xl:flex-row 2xl:justify-between 2xl:gap-16">
+          {/* Left: heading, date, venue & button */}
+          <div className="flex flex-col items-center gap-8 2xl:items-start">
+            <h2 className="font-beautique text-center text-3xl leading-tight sm:text-4xl 2xl:whitespace-nowrap 2xl:text-left">
+              Pulse Diagnosis Masterclass
+            </h2>
 
-        {/* Timer */}
-        <div className="grid w-full grid-cols-2 gap-4 sm:w-auto sm:grid-cols-4 sm:gap-8">
-          {timeLeft.map(({ label, value }) => (
-            <div
-              key={label}
-              className="flex flex-col items-center rounded-3xl bg-white px-6 py-6 sm:min-w-[150px]"
-            >
-              <span className="font-beautique text-5xl tabular-nums lg:text-6xl">
-                {now === null ? "--" : String(value).padStart(2, "0")}
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3 2xl:flex-nowrap 2xl:justify-start">
+              <span className="flex items-center gap-3 shrink-0 whitespace-nowrap rounded-full border border-neutral-900/15 px-4 py-2 text-base">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M3 10h18M8 3v4M16 3v4" />
+                </svg>
+                May 6 &amp; 7, 2027
               </span>
-              <span className="mt-2 text-sm uppercase tracking-[0.2em] text-neutral-600">
-                {label}
+              <span className="flex items-center gap-3 shrink-0 whitespace-nowrap rounded-full border border-neutral-900/15 px-4 py-2 text-base">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+                  <circle cx="12" cy="9.5" r="2.5" />
+                </svg>
+                Chennai
               </span>
+
+              <Link
+                href="#"
+                className="group flex w-fit shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-neutral-900 py-1.5 pl-5 pr-1.5 text-base text-white transition-colors hover:bg-neutral-700"
+              >
+                Register Now
+                <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white text-neutral-900 transition-transform group-hover:rotate-45">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </span>
+              </Link>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Date, venue & button */}
-        <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-6">
-          <span className="flex items-center gap-3 rounded-full border border-neutral-900/15 px-5 py-2.5 text-lg">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M3 10h18M8 3v4M16 3v4" />
-            </svg>
-            May 6 &amp; 7, 2027
-          </span>
-          <span className="flex items-center gap-3 rounded-full border border-neutral-900/15 px-5 py-2.5 text-lg">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
-              <circle cx="12" cy="9.5" r="2.5" />
-            </svg>
-            Chennai
-          </span>
-
-          <Link
-            href="#"
-            className="group flex w-fit items-center gap-3 rounded-full bg-neutral-900 py-2 pl-6 pr-2 text-lg text-white transition-colors hover:bg-neutral-700"
-          >
-            Register Now
-            <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white text-neutral-900 transition-transform group-hover:rotate-45">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </span>
-          </Link>
+          {/* Right: timer */}
+          <div className="grid w-full shrink-0 grid-cols-2 gap-4 sm:w-auto sm:grid-cols-4 sm:gap-4">
+            {timeLeft.map(({ label, value }) => (
+              <div
+                key={label}
+                className="flex flex-col items-center rounded-2xl bg-white px-4 py-4 sm:min-w-[110px]"
+              >
+                <span className="font-beautique text-4xl tabular-nums lg:text-5xl">
+                  {now === null ? "--" : String(value).padStart(2, "0")}
+                </span>
+                <span className="mt-1 text-xs uppercase tracking-[0.2em] text-neutral-600">
+                  {label}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
