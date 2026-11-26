@@ -47,6 +47,12 @@ const socials = [
   },
 ];
 
+// Cache Components is on, so `new Date()` must be cached to be prerendered.
+async function CopyrightYear() {
+  "use cache";
+  return <>{new Date().getFullYear()}</>;
+}
+
 export default function Footer() {
   return (
     <footer className="relative bg-[#2e2a29] text-white">
@@ -97,7 +103,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="mt-12 border-t border-white/30 py-6 text-center text-sm text-white/60">
-          © {new Date().getFullYear()} DSmakeoverartistry. All rights reserved.
+          © <CopyrightYear /> DSmakeoverartistry. All rights reserved.
         </div>
 
         {/* Big faded wordmark, scaled to the container width and cropped at the bottom */}
