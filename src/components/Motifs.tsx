@@ -21,48 +21,6 @@ export function Brush({ className = "" }: IconProps) {
   );
 }
 
-/** Full-colour powder brush, lying on the diagonal. Used once (hero pill), so its gradient ids are fixed. */
-export function PowderBrush({ className = "" }: IconProps) {
-  return (
-    <svg viewBox="0 0 150 95" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="pb-hair" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e9b9a4" />
-          <stop offset="0.45" stopColor="#a8604f" />
-          <stop offset="1" stopColor="#4a1a17" />
-        </linearGradient>
-        <linearGradient id="pb-metal">
-          <stop offset="0" stopColor="#a87f5c" />
-          <stop offset="0.3" stopColor="#fbe9d2" />
-          <stop offset="0.6" stopColor="#d3ab83" />
-          <stop offset="1" stopColor="#8a6244" />
-        </linearGradient>
-        <linearGradient id="pb-handle">
-          <stop offset="0" stopColor="#5a0f12" />
-          <stop offset="0.3" stopColor="#c4564f" />
-          <stop offset="0.55" stopColor="#86201f" />
-          <stop offset="1" stopColor="#430a0d" />
-        </linearGradient>
-      </defs>
-      <g transform="translate(116 13) rotate(50)">
-        <g className="animate-brush-pop">
-          <path d="M-11 46C-15 34-21 25-19 14-17 4-8 0 0 0S17 4 19 14C21 25 15 34 11 46Z" fill="url(#pb-hair)" />
-          <path
-            d="M-8 45C-11 32-14 22-12 9M-4 45C-5 30-6 18-5 5M0 45V4M4 45C5 30 6 18 5 5M8 45C11 32 14 22 12 9"
-            fill="none"
-            stroke="#fff"
-            strokeOpacity="0.22"
-            strokeWidth="0.8"
-          />
-          <path d="M-12 44h24l-2 25h-20Z" fill="url(#pb-metal)" />
-          <path d="M-11.7 48h23.4M-10.4 64h20.8" stroke="#7a5539" strokeOpacity="0.5" strokeWidth="0.9" />
-          <path d="M-10 69h20C12 90 9 120 6 170H-6C-9 120-12 90-10 69Z" fill="url(#pb-handle)" />
-        </g>
-      </g>
-    </svg>
-  );
-}
-
 export function Lipstick({ className = "" }: IconProps) {
   return (
     <svg viewBox="0 0 24 48" className={className} aria-hidden="true">

@@ -46,7 +46,7 @@ function RadioGroup({ name, legend, options }: { name: string; legend: string; o
         {options.map((opt) => (
           <label
             key={opt}
-            className="flex cursor-pointer items-center gap-2 rounded-full border border-maroon/15 bg-white px-4 py-2 text-sm has-[:checked]:border-maroon has-[:checked]:bg-maroon has-[:checked]:text-cream"
+            className="flex cursor-pointer items-center gap-2 rounded-full border border-maroon/15 bg-white px-5 py-2.5 text-sm sm:px-4 sm:py-2 has-[:checked]:border-maroon has-[:checked]:bg-maroon has-[:checked]:text-cream"
           >
             <input type="radio" name={name} value={opt} className="sr-only" required />
             {opt}
@@ -128,7 +128,7 @@ export default function Contact() {
           </div>
 
           {/* Right: registration form */}
-          <div className="rounded-3xl bg-cream/60 p-6 sm:p-10">
+          <div className="rounded-3xl bg-cream/60 sm:p-10">
             <h3 className="font-beautique text-3xl leading-tight sm:text-4xl">Register for the Workshop</h3>
             <p className="mt-2 text-maroon/80">Fill in your details and we&apos;ll get back to you to confirm your seat.</p>
 

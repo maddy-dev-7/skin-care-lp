@@ -76,26 +76,6 @@
     }
   }
 
-  /* Hero brush pops up out of its pill once on page load (moves along its own length, in SVG units) */
-  --animate-brush-pop: brush-pop 1s 0.5s both;
-  @keyframes brush-pop {
-    0% {
-      transform: translateY(150px);
-      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
-    }
-    60% {
-      transform: translateY(-8px);
-      animation-timing-function: ease-in-out;
-    }
-    80% {
-      transform: translateY(4px);
-      animation-timing-function: ease-in-out;
-    }
-    100% {
-      transform: translateY(0);
-    }
-  }
-
   --animate-spin-slow: spin-slow 24s linear infinite;
   @keyframes spin-slow {
     to {
@@ -163,7 +143,6 @@
   .animate-scroll-down,
   .animate-scroll-up,
   .animate-brush-twirl,
-  .animate-brush-pop,
   .animate-spin-slow,
   .animate-float,
   .animate-twinkle,

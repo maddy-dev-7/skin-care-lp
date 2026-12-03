@@ -1,22 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
-import { PowderBrush, Sparkle, SpinBadge } from "@/components/Motifs";
+import { Sparkle, SpinBadge } from "@/components/Motifs";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-maroon text-cream">
-      {/* Background image */}
-      <Image
-        src="/banner.jpg"
-        alt="Model with a soft, glowing makeup look"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[60%_top]"
-      />
+    <section className="relative min-h-svh overflow-hidden bg-maroon text-cream">
+      {/* Background image: full banner on desktop, upper part only on phones so the text sits below the face */}
+      <div className="absolute inset-x-0 top-0 h-[62%] md:h-full">
+        <Image
+          src="/banner.jpg"
+          alt="Model with a soft, glowing makeup look"
+          fill
+          preload
+          sizes="(max-width: 767px) 150vw, 100vw"
+          className="object-cover object-[60%_top]"
+        />
+      </div>
       {/* Soft shade so the white text stays readable */}
-      <div className="absolute inset-0 bg-gradient-to-t from-maroon/50 via-maroon/10 to-transparent md:from-maroon/30" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--maroon)_39%,transparent_72%)] from-maroon/30 via-maroon/10 to-transparent md:bg-gradient-to-t" />
 
       <Header />
 
@@ -28,11 +30,11 @@ export default function Hero() {
         <Sparkle className="absolute bottom-[38%] right-[34%] h-3 w-3 animate-twinkle [animation-delay:-1.8s]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1920px] flex-col justify-end gap-10 px-6 pb-12 pt-32 sm:px-10 md:flex-row md:items-end md:justify-between lg:px-16 xl:px-28">
+      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-[1920px] flex-col justify-end gap-6 px-6 pb-8 pt-32 md:gap-10 md:pb-12 sm:px-10 md:flex-row md:items-end md:justify-between lg:px-16 xl:px-28">
         {/* Left */}
         <div className="flex flex-col gap-6 md:pb-16">
-          <span className="flex w-fit items-center gap-3 rounded-full bg-cream/15 py-1.5 pl-1.5 pr-5 text-sm backdrop-blur-md sm:text-base">
-            <span className="rounded-full bg-maroon px-4 py-1 text-xs font-bold uppercase tracking-[0.15em] text-cream sm:text-sm">
+          <span className="flex w-fit items-center gap-2 rounded-full bg-cream/15 py-1.5 pl-1.5 pr-4 text-[13px] sm:gap-3 sm:pr-5 backdrop-blur-md sm:text-base">
+            <span className="rounded-full bg-maroon px-3 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-cream sm:px-4 sm:text-sm sm:tracking-[0.15em]">
               Upcoming
             </span>
             Makeup Workshop · 21–22 Nov 2026
@@ -41,25 +43,19 @@ export default function Hero() {
           <h1 className="font-beautique text-5xl leading-[1.05] sm:text-6xl lg:text-7xl xl:text-8xl">
             Master the
             <br />
-            Art of{" "}
-            {/* Pill with a makeup brush popping out of the top; the handle is cut off by the pill's lower edge */}
-            <span
-              aria-hidden="true"
-              className="relative inline-block h-[0.7em] w-[1.5em] rounded-full bg-cream align-middle"
-            >
-              <span className="absolute inset-x-0 bottom-0 h-[0.95em] overflow-hidden rounded-b-[0.35em]">
-                <PowderBrush className="block h-full w-full" />
-              </span>
-            </span>
+            Art of
             <br />
             Makeup
           </h1>
         </div>
 
         {/* Right */}
-        <div className="flex max-w-md flex-col gap-10">
-          <SpinBadge id="hero-badge" className="h-28 w-28 sm:h-32 sm:w-32" />
-          <p className="font-lora text-lg leading-relaxed text-cream/85 lg:text-xl">
+        <div className="relative flex max-w-md flex-col gap-6 md:gap-10">
+          {/* On phones the badge sits beside the heading instead of taking its own row */}
+          <div className="absolute bottom-full right-0 mb-7 md:static md:mb-0">
+            <SpinBadge id="hero-badge" className="h-20 w-20 sm:h-32 sm:w-32" />
+          </div>
+          <p className="font-lora text-base leading-relaxed md:text-lg text-cream/85 lg:text-xl">
             A hands-on, two-day makeup workshop by DSmakeoverartistry. Learn
             professional techniques for flawless bases, eye artistry and
             long-wear bridal looks, and leave ready to create stunning

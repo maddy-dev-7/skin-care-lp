@@ -9,15 +9,17 @@ const STATEMENT =
 
 export default function AboutStudio() {
   return (
-    <section id="about-studio" className="py-16 text-maroon md:py-24">
-      <div className="mx-auto grid w-full max-w-[1920px] gap-6 px-6 sm:px-10 md:grid-cols-[2fr_3fr] md:gap-10 lg:gap-16 lg:px-16 xl:px-28">
+    <section id="about-studio" className="overflow-x-clip py-16 text-maroon md:py-24">
+      <div className="mx-auto grid w-full max-w-[1920px] gap-12 px-6 sm:px-10 md:grid-cols-[2fr_3fr] md:gap-10 lg:gap-16 lg:px-16 xl:px-28">
         {/* Left: tall looping reel from Instagram */}
         <div className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:aspect-auto md:h-full md:min-h-[640px]">
             <LoopVideo src="/instagram/reels/03-DdOf-CuhrKH.mp4" poster="/instagram/covers/03-DdOf-CuhrKH.jpg" className="absolute inset-0" />
           </div>
           {/* Spinning badge on the corner + floating lipstick */}
-          <SpinBadge id="studio-badge" className="absolute -bottom-6 -right-3 h-28 w-28 sm:h-36 sm:w-36 md:-right-10" />
+          <div className="absolute -bottom-6 -right-3 md:-right-10">
+            <SpinBadge id="studio-badge" className="h-24 w-24 sm:h-36 sm:w-36" />
+          </div>
           <Lipstick className="absolute left-4 top-10 h-16 w-8 animate-float text-cream drop-shadow sm:h-20 sm:w-10" />
           <Sparkle className="absolute left-14 top-5 h-4 w-4 animate-twinkle text-cream" />
         </div>

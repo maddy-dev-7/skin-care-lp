@@ -154,18 +154,18 @@ export default function Learn() {
 
         <div className="mt-12 grid gap-6 md:mt-16 2xl:grid-cols-[3fr_2fr]">
           {/* Topics around the image */}
-          <div className="grid items-center gap-10 rounded-3xl bg-white p-6 sm:p-10 md:grid-cols-[1fr_auto_1fr]">
-            <div className="grid grid-cols-2 gap-8 md:order-none md:grid-cols-1 md:gap-12">
+          <div className="grid grid-cols-2 items-start gap-x-6 gap-y-8 rounded-3xl bg-white p-6 sm:p-10 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-10">
+            <div className="contents md:grid md:gap-12">
               {left.map((t) => (
                 <Topic key={t.title} {...t} />
               ))}
             </div>
 
-            <div className="relative order-first mx-auto aspect-[9/16] w-full max-w-[280px] overflow-hidden rounded-3xl md:order-none md:w-[200px] lg:w-[260px]">
+            <div className="relative order-first col-span-2 mx-auto md:col-span-1 aspect-[9/16] w-full max-w-[280px] overflow-hidden rounded-3xl md:order-none md:w-[200px] lg:w-[260px]">
               <LoopVideo src="/instagram/reels/04-DgcwX-1zxkh.mp4" poster="/instagram/covers/04-DgcwX-1zxkh.jpg" className="absolute inset-0" />
             </div>
 
-            <div className="grid grid-cols-2 gap-8 md:grid-cols-1 md:gap-12">
+            <div className="contents md:grid md:gap-12">
               {right.map((t) => (
                 <Topic key={t.title} {...t} />
               ))}

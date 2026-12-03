@@ -56,7 +56,7 @@ export default function Header() {
             {/* Mobile menu button */}
             <button
               type="button"
-              className="md:hidden"
+              className="-mr-2.5 flex h-11 w-11 items-center justify-center md:hidden"
               aria-label="Toggle menu"
               aria-expanded={open}
               onClick={() => setOpen(!open)}
@@ -70,16 +70,16 @@ export default function Header() {
 
         {/* Mobile nav */}
         {open && (
-          <nav className="mt-4 flex flex-col gap-3 border-t border-cream/20 pt-4 md:hidden">
+          <nav className="mt-3 flex flex-col border-t border-cream/20 pb-2 pt-2 md:hidden">
             {navLinks.map((link) => (
-              <Link key={link.label} href={link.href} onClick={() => setOpen(false)}>
+              <Link key={link.label} href={link.href} onClick={() => setOpen(false)} className="py-2.5">
                 {link.label}
               </Link>
             ))}
             <Link
               href="#"
               onClick={() => setOpen(false)}
-              className="mt-2 w-fit rounded-full bg-cream px-5 py-2 text-maroon"
+              className="mt-2 w-fit rounded-full bg-cream px-5 py-2.5 text-maroon"
             >
               Reserve a Slot
             </Link>
