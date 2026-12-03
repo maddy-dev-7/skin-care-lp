@@ -55,9 +55,9 @@ async function CopyrightYear() {
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#2e2a29] text-white">
+    <footer className="relative bg-maroon text-cream">
       <svg
-        className="pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] h-6 w-full text-[#2e2a29] sm:h-8"
+        className="pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] h-6 w-full text-maroon sm:h-8"
         viewBox="0 0 1440 40"
         preserveAspectRatio="none"
         aria-hidden="true"
@@ -78,7 +78,7 @@ export default function Footer() {
                   href={href}
                   aria-label={label}
                   {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:bg-white hover:text-neutral-900"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 transition-colors hover:bg-cream hover:text-maroon"
                 >
                   {icon}
                 </a>
@@ -91,7 +91,7 @@ export default function Footer() {
             <ul className="flex flex-wrap items-center justify-center gap-y-3 text-lg">
               {menu.map(({ label, href }, i) => (
                 <li key={label} className="flex items-center">
-                  {i > 0 && <span className="mx-4 h-5 w-px bg-white/40 sm:mx-6" aria-hidden="true" />}
+                  {i > 0 && <span className="mx-4 h-5 w-px bg-cream/40 sm:mx-6" aria-hidden="true" />}
                   <Link href={href} className="whitespace-nowrap transition-opacity hover:opacity-70">
                     {label}
                   </Link>
@@ -102,14 +102,14 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-12 border-t border-white/30 py-6 text-center text-sm text-white/60">
+        <div className="mt-12 border-t border-cream/30 py-6 text-center text-sm text-cream/60">
           © <CopyrightYear /> DSmakeoverartistry. All rights reserved.
         </div>
 
         {/* Big faded wordmark, scaled to the container width and cropped at the bottom */}
         <svg
           viewBox="0 0 1000 96"
-          className="block w-full select-none text-white/[0.07]"
+          className="block w-full select-none text-cream/[0.07]"
           aria-hidden="true"
         >
           <text

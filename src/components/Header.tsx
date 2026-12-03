@@ -16,7 +16,7 @@ export default function Header() {
 
   return (
     <header className="absolute inset-x-0 top-4 z-30 px-4 sm:top-6">
-      <div className="mx-auto max-w-[1000px] rounded-3xl bg-white/15 px-6 py-3 text-white backdrop-blur-md sm:rounded-full sm:px-8">
+      <div className="mx-auto max-w-[1000px] rounded-3xl bg-cream/15 px-6 py-3 text-cream backdrop-blur-md sm:rounded-full sm:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center" aria-label="DSmakeoverartistry home">
@@ -38,7 +38,7 @@ export default function Header() {
                 key={link.label}
                 href={link.href}
                 className={`text-[17px] transition-opacity hover:opacity-70 ${
-                  i === 0 ? "border-b-2 border-white pb-0.5" : ""
+                  i === 0 ? "border-b-2 border-cream pb-0.5" : ""
                 }`}
               >
                 {link.label}
@@ -46,7 +46,7 @@ export default function Header() {
             ))}
             <Link
               href="#"
-              className="rounded-full bg-white px-5 py-2 text-[15px] text-neutral-900 transition-colors hover:bg-white/85"
+              className="rounded-full bg-cream px-5 py-2 text-[15px] text-maroon transition-colors hover:bg-cream/85"
             >
               Reserve a Slot
             </Link>
@@ -70,7 +70,7 @@ export default function Header() {
 
         {/* Mobile nav */}
         {open && (
-          <nav className="mt-4 flex flex-col gap-3 border-t border-white/20 pt-4 md:hidden">
+          <nav className="mt-4 flex flex-col gap-3 border-t border-cream/20 pt-4 md:hidden">
             {navLinks.map((link) => (
               <Link key={link.label} href={link.href} onClick={() => setOpen(false)}>
                 {link.label}
@@ -79,7 +79,7 @@ export default function Header() {
             <Link
               href="#"
               onClick={() => setOpen(false)}
-              className="mt-2 w-fit rounded-full bg-white px-5 py-2 text-neutral-900"
+              className="mt-2 w-fit rounded-full bg-cream px-5 py-2 text-maroon"
             >
               Reserve a Slot
             </Link>

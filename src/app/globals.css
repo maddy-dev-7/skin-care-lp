@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #feefe7;
+  --cream: #f6eee5;
+  --maroon: #5c181a;
   --background: #ffffff;
   --foreground: #171717;
   --font-family--lora: var(--font-lora-loaded), Lora, sans-serif;
@@ -12,6 +13,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-cream: var(--cream);
+  --color-maroon: var(--maroon);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-lora: var(--font-family--lora);
@@ -71,6 +73,26 @@
     55%,
     100% {
       transform: rotate(360deg);
+    }
+  }
+
+  /* Hero brush pops up out of its pill once on page load (moves along its own length, in SVG units) */
+  --animate-brush-pop: brush-pop 1s 0.5s both;
+  @keyframes brush-pop {
+    0% {
+      transform: translateY(150px);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    60% {
+      transform: translateY(-8px);
+      animation-timing-function: ease-in-out;
+    }
+    80% {
+      transform: translateY(4px);
+      animation-timing-function: ease-in-out;
+    }
+    100% {
+      transform: translateY(0);
     }
   }
 
@@ -141,6 +163,7 @@
   .animate-scroll-down,
   .animate-scroll-up,
   .animate-brush-twirl,
+  .animate-brush-pop,
   .animate-spin-slow,
   .animate-float,
   .animate-twinkle,

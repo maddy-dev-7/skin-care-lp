@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Brush, Lipstick, Sparkle } from "@/components/Motifs";
 
 // Placeholder questions — replace with your own.
 const faqs = [
@@ -30,14 +31,21 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-16 text-neutral-900 md:py-24">
+    <section id="faq" className="py-16 text-maroon md:py-24">
       <div className="mx-auto grid w-full max-w-[1920px] gap-10 px-6 sm:px-10 md:grid-cols-[2fr_3fr] md:gap-16 lg:px-16 xl:px-28">
         {/* Left */}
         <div className="md:sticky md:top-24 md:self-start">
-          <p className="text-sm uppercase tracking-[0.15em] text-neutral-600 sm:text-base">/ FAQ</p>
+          <p className="text-sm uppercase tracking-[0.15em] text-maroon/70 sm:text-base">/ FAQ</p>
           <h2 className="font-beautique mt-6 text-4xl uppercase leading-[1.1] sm:text-5xl lg:text-6xl">
             Frequently Asked Questions.
           </h2>
+          {/* Makeup kit: twirling brush, floating lipstick */}
+          <div className="relative mt-10 hidden h-28 w-56 text-maroon md:block" aria-hidden="true">
+            <Brush className="absolute left-0 top-2 h-20 w-20 animate-brush-twirl" />
+            <Lipstick className="absolute left-28 top-0 h-20 w-10 animate-float text-maroon/70 [animation-delay:-2s]" />
+            <Sparkle className="absolute left-20 top-0 h-3 w-3 animate-twinkle text-maroon/60" />
+            <Sparkle className="absolute bottom-2 left-44 h-4 w-4 animate-twinkle text-maroon/60 [animation-delay:-1s]" />
+          </div>
         </div>
 
         {/* Right: accordion */}
@@ -48,7 +56,7 @@ export default function Faq() {
               <div
                 key={q}
                 className={`rounded-3xl border transition-colors duration-300 ${
-                  isOpen ? "border-transparent bg-cream" : "border-neutral-900/10 bg-white"
+                  isOpen ? "border-transparent bg-cream" : "border-maroon/10 bg-white"
                 }`}
               >
                 <h3>
@@ -82,7 +90,7 @@ export default function Faq() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-2xl px-6 pb-8 leading-relaxed text-neutral-700 sm:px-10">
+                    <p className="max-w-2xl px-6 pb-8 leading-relaxed text-maroon/80 sm:px-10">
                       {a}
                     </p>
                   </div>

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import LoopVideo from "@/components/LoopVideo";
+import { Lipstick, Sparkle, SpinBadge } from "@/components/Motifs";
 import RevealText from "@/components/RevealText";
 
 const STATEMENT =
@@ -7,17 +9,17 @@ const STATEMENT =
 
 export default function AboutStudio() {
   return (
-    <section id="about-studio" className="py-16 text-neutral-900 md:py-24">
+    <section id="about-studio" className="py-16 text-maroon md:py-24">
       <div className="mx-auto grid w-full max-w-[1920px] gap-6 px-6 sm:px-10 md:grid-cols-[2fr_3fr] md:gap-10 lg:gap-16 lg:px-16 xl:px-28">
-        {/* Left: tall image (PLACEHOLDER photo) */}
-        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:aspect-auto md:min-h-[640px]">
-          <Image
-            src="/banner.jpg"
-            alt="Bridal makeup look by DSmakeoverartistry"
-            fill
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="object-cover"
-          />
+        {/* Left: tall looping reel from Instagram */}
+        <div className="relative">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:aspect-auto md:h-full md:min-h-[640px]">
+            <LoopVideo src="/instagram/reels/03-DdOf-CuhrKH.mp4" poster="/instagram/covers/03-DdOf-CuhrKH.jpg" className="absolute inset-0" />
+          </div>
+          {/* Spinning badge on the corner + floating lipstick */}
+          <SpinBadge id="studio-badge" className="absolute -bottom-6 -right-3 h-28 w-28 sm:h-36 sm:w-36 md:-right-10" />
+          <Lipstick className="absolute left-4 top-10 h-16 w-8 animate-float text-cream drop-shadow sm:h-20 sm:w-10" />
+          <Sparkle className="absolute left-14 top-5 h-4 w-4 animate-twinkle text-cream" />
         </div>
 
         {/* Right: statement + cards */}
@@ -30,16 +32,16 @@ export default function AboutStudio() {
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="flex flex-col justify-end rounded-3xl bg-cream p-8 sm:p-10">
               <h3 className="font-beautique text-2xl sm:text-3xl">Artistry Begins With You</h3>
-              <p className="mt-4 leading-relaxed text-neutral-700">
+              <p className="mt-4 leading-relaxed text-maroon/80">
                 Whether you&apos;re a beginner or a working artist, learn the techniques behind every bridal and occasion
                 look, and leave ready to create them on your own.
               </p>
               <Link
                 href="#register"
-                className="group mt-8 flex w-fit items-center gap-3 rounded-full bg-neutral-900 py-2 pl-6 pr-2 text-lg text-white transition-colors hover:bg-neutral-700"
+                className="group mt-8 flex w-fit items-center gap-3 rounded-full bg-maroon py-2 pl-6 pr-2 text-lg text-cream transition-colors hover:bg-maroon/90"
               >
                 Join the Workshop
-                <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white text-neutral-900 transition-transform group-hover:rotate-45">
+                <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-cream text-maroon transition-transform group-hover:rotate-45">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M7 17 17 7M8 7h9v9" />
                   </svg>
@@ -47,14 +49,13 @@ export default function AboutStudio() {
               </Link>
             </div>
 
-            {/* PLACEHOLDER photo */}
             <div className="relative aspect-square overflow-hidden rounded-3xl bg-cream sm:aspect-auto sm:min-h-[340px]">
               <Image
-                src="/about-us.webp"
-                alt="Close-up of flawless, natural makeup"
+                src="/instagram/covers/05-Dgaexq5T65t.jpg"
+                alt="Smoky eye bridal look with layered gold jewellery"
                 fill
                 sizes="(min-width: 768px) 30vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[center_30%]"
               />
             </div>
           </div>

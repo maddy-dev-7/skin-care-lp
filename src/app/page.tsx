@@ -11,11 +11,17 @@ import Marquee from "@/components/Marquee";
 import Products from "@/components/Products";
 import Reels from "@/components/Reels";
 import Testimonials from "@/components/Testimonials";
+import { Instrument_Sans } from "next/font/google";
+
+// Main page font (headings + body). /lp-v2 keeps its own font.
+const instrumentSans = Instrument_Sans({ subsets: ["latin"], display: "swap", variable: "--font-instrument-sans" });
 
 export default function Home() {
   return (
-    <>
-      <main className="flex-1">
+    <div
+      className={`${instrumentSans.className} ${instrumentSans.variable} flex flex-1 flex-col [--font-family--beautique:var(--font-instrument-sans)] [--font-family--lora:var(--font-instrument-sans)]`}
+    >
+      <main className="flex-1 text-maroon">
         <Hero />
         <Countdown />
         <AboutStudio />
@@ -30,6 +36,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

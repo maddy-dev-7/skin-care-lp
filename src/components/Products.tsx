@@ -34,13 +34,13 @@ export default function Products() {
   }
 
   const arrowClass =
-    "absolute top-1/2 z-10 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-900/10 bg-white shadow-md transition-colors hover:bg-neutral-900 hover:text-white md:flex";
+    "absolute top-1/2 z-10 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-maroon/10 bg-white shadow-md transition-colors hover:bg-maroon hover:text-cream md:flex";
 
   return (
-    <section id="products" className="py-16 text-neutral-900 md:py-24">
+    <section id="products" className="py-16 text-maroon md:py-24">
       <div className="mx-auto w-full max-w-[1920px] px-6 sm:px-10 lg:px-16 xl:px-28">
         <div className="text-center">
-          <p className="text-sm uppercase tracking-[0.15em] text-neutral-600 sm:text-base">/ In Our Kit</p>
+          <p className="text-sm uppercase tracking-[0.15em] text-maroon/70 sm:text-base">/ In Our Kit</p>
           <h2 className="font-beautique mt-4 text-4xl leading-tight sm:text-5xl lg:text-6xl">
             Products We Use in the Workshop
           </h2>
@@ -60,18 +60,18 @@ export default function Products() {
                 key={name}
                 className="w-[80%] shrink-0 snap-start rounded-3xl bg-cream p-3 sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"
               >
-                <div className="relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-b from-white to-neutral-100">
+                <div className="relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-b from-white to-cream">
                   {image ? (
                     <Image src={image} alt={name} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 80vw" className="object-cover" />
                   ) : (
-                    <span className="absolute inset-0 flex items-center justify-center text-sm uppercase tracking-[0.2em] text-neutral-400">
+                    <span className="absolute inset-0 flex items-center justify-center text-sm uppercase tracking-[0.2em] text-maroon/50">
                       Product photo
                     </span>
                   )}
                 </div>
                 <div className="px-3 pb-3 pt-5">
                   <h3 className="text-xl">{name}</h3>
-                  <p className="mt-1 text-neutral-600">{note}</p>
+                  <p className="mt-1 text-maroon/70">{note}</p>
                 </div>
               </li>
             ))}

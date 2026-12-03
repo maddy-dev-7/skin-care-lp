@@ -26,7 +26,7 @@ function Items({ hidden = false }: { hidden?: boolean }) {
 
 export default function Marquee() {
   return (
-    <section className="overflow-hidden py-16 text-neutral-900 md:py-24">
+    <section className="overflow-hidden py-16 text-maroon md:py-24">
       <div className="-mx-[5%] w-[110%] -rotate-2">
         <div className="flex w-max animate-marquee">
           <Items />

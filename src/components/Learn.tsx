@@ -1,7 +1,8 @@
-import Image from "next/image";
+import LoopVideo from "@/components/LoopVideo";
+import { Ornament } from "@/components/Motifs";
 import type { ReactNode } from "react";
 
-const CORAL = "#e8705a";
+const CORAL = "#5c181a";
 
 // Small line icons (24×24, stroke = currentColor)
 const icon = (children: ReactNode) => (
@@ -86,7 +87,7 @@ function Topic({ icon, title, sub }: { icon: ReactNode; title: string; sub: stri
         {icon}
       </span>
       <h3 className="mt-4 text-base [overflow-wrap:anywhere] sm:text-lg">{title}</h3>
-      <p className="mt-1 text-sm text-neutral-600">{sub}</p>
+      <p className="mt-1 text-sm text-maroon/70">{sub}</p>
     </div>
   );
 }
@@ -96,9 +97,9 @@ function Gauge({ value }: { value: number }) {
   const cx = 150;
   const cy = 150;
   const filled = Math.round((value / 100) * bars);
-  // dark coral → light coral across the filled bars
-  const from = [196, 82, 61];
-  const to = [246, 190, 172];
+  // maroon → light maroon across the filled bars
+  const from = [92, 24, 26];
+  const to = [190, 140, 135];
 
   return (
     <svg viewBox="0 0 300 165" className="w-full max-w-sm" role="img" aria-label={`${value}% hands-on practice`}>
@@ -110,7 +111,7 @@ function Gauge({ value }: { value: number }) {
         const color =
           i < filled
             ? `rgb(${from.map((c, k) => Math.round(c + (to[k] - c) * t)).join(",")})`
-            : "#e5e5e5";
+            : "#f6eee5";
         return (
           <line
             key={i}
@@ -124,7 +125,7 @@ function Gauge({ value }: { value: number }) {
           />
         );
       })}
-      <text x={cx} y={cy - 10} textAnchor="middle" className="font-beautique" fontSize="48" fill="#171717">
+      <text x={cx} y={cy - 10} textAnchor="middle" className="font-beautique" fontSize="48" fill="#5c181a">
         {value}%
       </text>
     </svg>
@@ -133,7 +134,7 @@ function Gauge({ value }: { value: number }) {
 
 export default function Learn() {
   return (
-    <section id="learn" className="bg-cream py-16 text-neutral-900 md:py-24">
+    <section id="learn" className="bg-cream py-16 text-maroon md:py-24">
       <div className="mx-auto w-full max-w-[1920px] px-6 sm:px-10 lg:px-16 xl:px-28">
         {/* Heading */}
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
@@ -144,10 +145,11 @@ export default function Learn() {
           <h2 className="font-beautique mt-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">
             Skills, Practice &amp; Confidence
           </h2>
-          <p className="mt-5 leading-relaxed text-neutral-700 sm:text-lg">
+          <p className="mt-5 leading-relaxed text-maroon/80 sm:text-lg">
             From flawless skin prep to long-wear bridal looks, learn the professional techniques we use every day,
             with live demos, hands-on practice and personal guidance at every step.
           </p>
+          <Ornament className="mt-8" />
         </div>
 
         <div className="mt-12 grid gap-6 md:mt-16 2xl:grid-cols-[3fr_2fr]">
@@ -159,14 +161,8 @@ export default function Learn() {
               ))}
             </div>
 
-            <div className="relative order-first mx-auto aspect-[3/4] w-full max-w-[280px] overflow-hidden rounded-3xl md:order-none md:w-[200px] lg:w-[260px]">
-              <Image
-                src="/about-us.webp"
-                alt="Makeup workshop in progress"
-                fill
-                sizes="(min-width: 1024px) 260px, 200px"
-                className="object-cover"
-              />
+            <div className="relative order-first mx-auto aspect-[9/16] w-full max-w-[280px] overflow-hidden rounded-3xl md:order-none md:w-[200px] lg:w-[260px]">
+              <LoopVideo src="/instagram/reels/04-DgcwX-1zxkh.mp4" poster="/instagram/covers/04-DgcwX-1zxkh.jpg" className="absolute inset-0" />
             </div>
 
             <div className="grid grid-cols-2 gap-8 md:grid-cols-1 md:gap-12">
@@ -179,7 +175,7 @@ export default function Learn() {
           {/* Hands-on gauge */}
           <div className="flex flex-col rounded-3xl bg-white p-6 sm:p-10">
             <h3 className="font-beautique text-3xl leading-tight sm:text-4xl">Hands-On Learning</h3>
-            <p className="mt-1 text-neutral-600">Most of the class is spent practising, not watching</p>
+            <p className="mt-1 text-maroon/70">Most of the class is spent practising, not watching</p>
 
             <div className="flex flex-1 items-center justify-center py-8">
               <Gauge value={PRACTICE} />

@@ -11,8 +11,8 @@ const contact = {
 };
 
 const inputClass =
-  "w-full rounded-2xl border border-neutral-900/15 bg-white px-4 py-3 text-base outline-none transition-colors focus:border-neutral-900";
-const labelClass = "mb-2 block text-sm text-neutral-700";
+  "w-full rounded-2xl border border-maroon/15 bg-white px-4 py-3 text-base outline-none transition-colors focus:border-maroon";
+const labelClass = "mb-2 block text-sm text-maroon/80";
 
 function SocialIcon({ label }: { label: string }) {
   const common = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, "aria-hidden": true } as const;
@@ -46,7 +46,7 @@ function RadioGroup({ name, legend, options }: { name: string; legend: string; o
         {options.map((opt) => (
           <label
             key={opt}
-            className="flex cursor-pointer items-center gap-2 rounded-full border border-neutral-900/15 bg-white px-4 py-2 text-sm has-[:checked]:border-neutral-900 has-[:checked]:bg-neutral-900 has-[:checked]:text-white"
+            className="flex cursor-pointer items-center gap-2 rounded-full border border-maroon/15 bg-white px-4 py-2 text-sm has-[:checked]:border-maroon has-[:checked]:bg-maroon has-[:checked]:text-cream"
           >
             <input type="radio" name={name} value={opt} className="sr-only" required />
             {opt}
@@ -68,13 +68,13 @@ export default function Contact() {
   }
 
   return (
-    <section id="register" className="py-16 text-neutral-900 md:py-24">
+    <section id="register" className="py-16 text-maroon md:py-24">
       <div className="mx-auto w-full max-w-[1920px] px-6 sm:px-10 lg:px-16 xl:px-28">
         <div className="grid gap-12 rounded-3xl bg-cream p-6 sm:p-10 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:p-16">
           {/* Left: contact details + map */}
           <div className="flex flex-col gap-8">
             <div>
-              <p className="text-sm uppercase tracking-[0.15em] text-neutral-600 sm:text-base">/ Contact</p>
+              <p className="text-sm uppercase tracking-[0.15em] text-maroon/70 sm:text-base">/ Contact</p>
               <h2 className="font-beautique mt-4 text-4xl leading-tight sm:text-5xl">Reach Us</h2>
             </div>
 
@@ -109,7 +109,7 @@ export default function Contact() {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white transition-colors hover:bg-neutral-900 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white transition-colors hover:bg-maroon hover:text-cream"
                 >
                   <SocialIcon label={label} />
                 </a>
@@ -128,9 +128,9 @@ export default function Contact() {
           </div>
 
           {/* Right: registration form */}
-          <div className="rounded-3xl bg-white/60 p-6 sm:p-10">
+          <div className="rounded-3xl bg-cream/60 p-6 sm:p-10">
             <h3 className="font-beautique text-3xl leading-tight sm:text-4xl">Register for the Workshop</h3>
-            <p className="mt-2 text-neutral-700">Fill in your details and we&apos;ll get back to you to confirm your seat.</p>
+            <p className="mt-2 text-maroon/80">Fill in your details and we&apos;ll get back to you to confirm your seat.</p>
 
             {sent ? (
               <p role="status" className="mt-8 rounded-2xl bg-white p-6 text-lg">
@@ -178,10 +178,10 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="group flex w-fit items-center gap-3 rounded-full bg-neutral-900 py-2 pl-6 pr-2 text-lg text-white transition-colors hover:bg-neutral-700 sm:col-span-2"
+                  className="group flex w-fit items-center gap-3 rounded-full bg-maroon py-2 pl-6 pr-2 text-lg text-cream transition-colors hover:bg-maroon/90 sm:col-span-2"
                 >
                   Send
-                  <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white text-neutral-900 transition-transform group-hover:rotate-45">
+                  <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-cream text-maroon transition-transform group-hover:rotate-45">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                       <path d="M7 17 17 7M8 7h9v9" />
                     </svg>
